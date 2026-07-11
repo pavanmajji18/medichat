@@ -117,6 +117,10 @@ with st.sidebar:
                 st.session_state.vectorstore = vectorstore
                 
                 # Initialize chat model
+                if not EURI_API_KEY:
+                    st.error("❌ EURI_API_KEY is not configured! Please configure it in your Streamlit secrets or environment variables.")
+                    st.stop()
+                
                 chat_model = get_chat_model(EURI_API_KEY)
                 st.session_state.chat_model = chat_model
                 

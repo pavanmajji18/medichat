@@ -1,1 +1,5 @@
-EURI_API_KEY = "euri-e2a507fa6ee91cc6f6217ac94a988891410d6e57cb6bd5881a49c47f016491eb"
+import os
+import streamlit as st
+
+# Retrieve API key from Streamlit secrets (local or cloud) or environment variables
+EURI_API_KEY = st.secrets.get("EURI_API_KEY") or os.environ.get("EURI_API_KEY")
