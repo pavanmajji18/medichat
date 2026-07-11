@@ -12,7 +12,7 @@
 - **🔍 Semantic Search Engine:** Extract text, split into logical chunks, and index using a high-performance **FAISS** vector store with **Hugging Face** sentence-transformers (`all-mpnet-base-v2`).
 - **💬 Interactive Chat Interface:** Ask questions directly to your documents with streaming-like updates and full chat history.
 - **🤖 Euri AI Integration:** High-quality medical context reasoning powered by the Euri AI `gpt-4.1-nano` model.
-- **🔒 Secure Secrets Handling:** Zero hardcoded keys in the codebase. All keys are loaded dynamically via environment variables or Streamlit secrets.
+- **🔒 Token Security & Password Protection:** Zero hardcoded keys in the codebase. All keys are loaded dynamically via environment variables or Streamlit secrets, with an optional password protection overlay to prevent unauthorized token consumption.
 
 ---
 
@@ -61,9 +61,10 @@ Create a `.streamlit` folder and add a `secrets.toml` file to it (this folder is
 ```bash
 mkdir .streamlit
 ```
-Inside `.streamlit/secrets.toml`, add your API key:
+Inside `.streamlit/secrets.toml`, add your API key and optional local app password:
 ```toml
 EURI_API_KEY = "your-api-key-here"
+# APP_PASSWORD = "optional-password"
 ```
 
 ### 5. Run the App
@@ -81,8 +82,10 @@ This project is configured to deploy directly to **Streamlit Community Cloud**:
 1. Push your repository to GitHub.
 2. Go to [share.streamlit.io](https://share.streamlit.io/) and log in using your GitHub account.
 3. Click **New app** and select your repository (`pavanmajji18/medichat`), branch (`main`), and main file (`main.py`).
-4. Click **Advanced settings...** at the bottom, and in the **Secrets** section, paste:
+4. Click **Advanced settings...** at the bottom, and in the **Secrets** section, configure your credentials:
    ```toml
    EURI_API_KEY = "your-api-key-here"
+   APP_PASSWORD = "optional-password-to-prevent-token-abuse"
    ```
 5. Click **Save** and then **Deploy**!
+
