@@ -83,6 +83,32 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+# Check optional password protection
+APP_PASSWORD = st.secrets.get("APP_PASSWORD") or os.environ.get("APP_PASSWORD")
+is_authenticated = True
+
+if APP_PASSWORD:
+    with st.sidebar:
+        st.markdown("### 🔑 Security Lock")
+        user_password = st.text_input("Enter password to unlock MediChat Pro:", type="password")
+        if user_password == APP_PASSWORD:
+            st.success("Unlocked successfully! 🎉")
+        elif user_password:
+            st.error("Incorrect password! Please try again.")
+            is_authenticated = False
+        else:
+            st.info("Please enter the password to proceed.")
+            is_authenticated = False
+
+if not is_authenticated:
+    st.markdown("""
+    <div style="text-align: center; padding: 3rem 0;">
+        <h2 style="color: #666;">🔒 Application Locked</h2>
+        <p style="font-size: 1.1rem; color: #888;">Please enter the correct password in the sidebar to unlock MediChat Pro.</p>
+    </div>
+    """, unsafe_allow_html=True)
+    st.stop()
+
 with st.sidebar:
     st.markdown("### 📁 Document Upload")
     st.markdown("Upload your medical documents to start chatting!")
