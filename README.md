@@ -63,7 +63,7 @@ mkdir .streamlit
 ```
 Inside `.streamlit/secrets.toml`, add your API key:
 ```toml
-EURI_API_KEY = "your-euri-api-key-here"
+EURI_API_KEY = "your-api-key-here"
 ```
 
 ### 5. Run the App
