@@ -83,6 +83,6 @@ This project is configured to deploy directly to **Streamlit Community Cloud**:
 3. Click **New app** and select your repository (`pavanmajji18/medichat`), branch (`main`), and main file (`main.py`).
 4. Click **Advanced settings...** at the bottom, and in the **Secrets** section, paste:
    ```toml
-   EURI_API_KEY = "your-euri-api-key-here"
+   EURI_API_KEY = "your-api-key-here"
    ```
 5. Click **Save** and then **Deploy**!
